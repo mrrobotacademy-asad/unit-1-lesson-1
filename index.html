@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة كودجي - الدرس الأول: تطور تكنولوجيا المعلومات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0e1a;
+            --card-bg: #12182b;
+            --text-color: #e8edf5;
+            --accent-color: #6c5ce7;
+            --accent-glow: #a29bfe;
+            --success-color: #00b894;
+            --danger-color: #ff6b6b;
+            --warning-color: #fdcb6e;
+            --border-color: #2d3561;
+            --gradient-start: #6c5ce7;
+            --gradient-end: #0984e3;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(108,92,231,0.05) 0%, transparent 50%);
+        }
+        .top-progress-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--border-color);
+            z-index: 1001;
+        }
+        .top-progress-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        header {
+            background: linear-gradient(135deg, var(--card-bg), #0f1a2e);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 15px;
+            text-align: center;
+            margin-top: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(108,92,231,0.03) 0%, transparent 60%);
+            animation: headerGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes headerGlow {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(10%, 10%); }
+        }
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 30px rgba(108,92,231,0.3);
+        }
+        .instructor-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--warning-color);
+            box-shadow: 0 0 30px rgba(253,203,110,0.3);
+        }
+        .brand-text { text-align: right; }
+        .brand-text h1 {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-glow), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-text p { color: var(--text-color); opacity:0.8; font-size:0.9rem; }
+        .header-badges { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+        .badge-ib {
+            background: rgba(108,92,231,0.2);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-glow);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .container { max-width:1000px; margin:20px auto; padding:0 15px; }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(108,92,231,0.4); }
+        .btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
+        .btn-secondary { background:var(--card-bg); border:1px solid var(--border-color); }
+        .btn-secondary:hover { background:var(--border-color); box-shadow:0 8px 25px rgba(0,0,0,0.3); }
+        .btn-success { background:linear-gradient(135deg, var(--success-color), #00a86b); }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .card:hover { border-color: var(--accent-color); }
+        .badge {
+            background: var(--border-color);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            border: 1px solid transparent;
+        }
+        .badge-accent { background:rgba(108,92,231,0.2); border-color:var(--accent-color); color:var(--accent-glow); }
+        .badge-success { background:rgba(0,184,148,0.2); border-color:var(--success-color); color:var(--success-color); }
+        .lesson-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px; }
+        .lesson-title { font-size:1.4rem; font-weight:700; color:#fff; }
+        .lesson-meta { display:flex; gap:10px; flex-wrap:wrap; }
+        .info-block { padding:15px 20px; border-radius:10px; margin:12px 0; background:rgba(108,92,231,0.06); border-right:4px solid var(--accent-color); }
+        .info-block.success { border-right-color:var(--success-color); background:rgba(0,184,148,0.06); }
+        .nav-controls { display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:10px; }
+        .options-list { list-style:none; padding:0; margin:15px 0; }
+        .option-item { padding:14px 18px; margin-bottom:10px; background:var(--bg-color); border:1px solid var(--border-color); border-radius:10px; cursor:pointer; display:flex; align-items:center; transition:all 0.2s; }
+        .option-item:hover { background:#1a2240; border-color:var(--accent-color); }
+        .option-item input { margin-left:12px; cursor:pointer; accent-color:var(--accent-color); width:18px; height:18px; }
+        .option-item.correct { background:rgba(0,184,148,0.15) !important; border-color:var(--success-color) !important; }
+        .option-item.wrong { background:rgba(255,107,107,0.15) !important; border-color:var(--danger-color) !important; }
+        .essay-area { width:100%; min-height:120px; background:var(--bg-color); border:1px solid var(--border-color); border-radius:10px; padding:15px; color:var(--text-color); font-family:'Cairo',sans-serif; font-size:1rem; resize:vertical; margin:10px 0; }
+        .essay-area:focus { outline:none; border-color:var(--accent-color); }
+        .feedback-msg { font-weight:700; margin:15px 0; font-size:1.05rem; padding:12px 18px; border-radius:10px; }
+        .feedback-msg.correct { color:var(--success-color); background:rgba(0,184,148,0.08); }
+        .feedback-msg.wrong { color:var(--danger-color); background:rgba(255,107,107,0.08); }
+        .certificate-box {
+            background: linear-gradient(145deg, #1a1f3a, #0d1225);
+            border: 3px double var(--accent-color);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 16px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-box::before { content:'🏆'; position:absolute; top:-30px; right:-30px; font-size:120px; opacity:0.05; transform:rotate(15deg); }
+        .certificate-box h2 { color:#ffd700; font-size:2rem; margin-top:0; }
+        .certificate-box .student-name { font-size:1.8rem; color:var(--accent-glow); margin:15px 0; font-weight:700; }
+        .certificate-box .cert-score { font-size:1.4rem; color:var(--success-color); }
+        .tab-content { display:none; }
+        .tab-content.active { display:block; }
+        .tab-nav {
+            display:flex;
+            gap:5px;
+            margin-bottom:20px;
+            flex-wrap:wrap;
+            background:var(--card-bg);
+            padding:5px;
+            border-radius:12px;
+            border:1px solid var(--border-color);
+        }
+        .tab-nav .tab-nav-btn {
+            padding:10px 20px;
+            border:none;
+            background:transparent;
+            color:var(--text-color);
+            border-radius:8px;
+            cursor:pointer;
+            font-family:'Cairo',sans-serif;
+            font-weight:700;
+            transition:all 0.3s;
+            flex:1;
+            min-width:100px;
+            text-align:center;
+        }
+        .tab-nav .tab-nav-btn.active { background:linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color:#fff; box-shadow:0 4px 20px rgba(108,92,231,0.3); }
+        .tab-nav .tab-nav-btn:hover:not(.active) { background:var(--border-color); }
+        .timer-box {
+            position: fixed;
+            top: 60px; left: 15px;
+            background: linear-gradient(135deg, var(--warning-color), #f39c12);
+            color: #1a1a2e;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(253,203,110,0.3);
+            display: none;
+            font-size: 0.9rem;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: var(--accent-color);
+            color: #fff;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(108,92,231,0.3);
+            transition: all 0.3s;
+            display: none;
+        }
+        .scroll-top:hover { transform:scale(1.1); }
+        .report-details {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: right;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+        .report-details .q-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+        .report-details .q-item:last-child { border-bottom: none; }
+        .report-details .q-num { color: var(--accent-glow); font-weight: 700; }
+        .report-details .correct-ans { color: var(--success-color); }
+        .report-details .wrong-ans { color: var(--danger-color); }
+        .report-details .user-ans { color: var(--warning-color); }
+        .explanation-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            padding: 10px 0;
+            color: #d0d7e6;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffd700;
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+
+        @media (max-width:768px) {
+            .header-content { flex-direction:column; gap:10px; }
+            .brand-text h1 { font-size:1.3rem; }
+            .logo-img, .instructor-img { width:80px; height:80px; }
+            .card { padding:15px; }
+            .lesson-title { font-size:1.1rem; }
+            .timer-box { top:50px; left:10px; padding:5px 12px; font-size:0.75rem; }
+            .tab-nav .tab-nav-btn { min-width:60px; padding:8px 12px; font-size:0.8rem; }
+            .nav-controls .btn { padding:8px 15px; font-size:0.85rem; }
+            .question-text { font-size:1rem; }
+        }
+        @media (max-width:480px) {
+            .container { padding:0 10px; }
+            .brand-text h1 { font-size:1.1rem; }
+            .certificate-box { padding:20px 15px; }
+            .certificate-box h2 { font-size:1.4rem; }
+            .certificate-box .student-name { font-size:1.2rem; }
+            .question-text { font-size:0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="timer-box" id="timer-box">⏱️ <span id="timer-display">60:00</span></div>
+    <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo1.png" alt="لوجو كودجي" class="logo-img" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>'">
+                <div class="brand-text">
+                    <h1>🧠  منصة كودجي - مهندس: اندرو مجدي - 01285529570</h1>
+                    <p>الدرس الأول: تطور تكنولوجيا المعلومات • البكالوريا الدولية</p>
+                </div>
+                <img src="logo2.png" alt="المهندس أندرو" class="instructor-img" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍🏫</text></svg>'">
+            </div>
+            <div class="header-badges">
+                <span class="badge-ib">🎓 IB Diploma</span>
+                <span class="badge-ib">📡 تكنولوجيا المعلومات</span>
+                <span class="badge-ib">🇪🇬 مصر</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tab-nav" id="main-tabs">
+            <button class="tab-nav-btn active" data-tab="lessons" onclick="switchMainTab('lessons')">📚 الدروس</button>
+            <button class="tab-nav-btn" data-tab="quiz" onclick="switchMainTab('quiz')">📝 الاختبار</button>
+            <button class="tab-nav-btn" data-tab="result" onclick="switchMainTab('result')">🏆 النتيجة</button>
+        </div>
+
+        <div class="tab-content active" id="tab-lessons">
+            <section class="card">
+                <div class="lesson-header">
+                    <h2 class="lesson-title" id="lesson-title">جاري التحميل...</h2>
+                    <div class="lesson-meta">
+                        <span class="badge badge-accent" id="lesson-progress">الدرس 1 من 50</span>
+                        <span class="badge" id="lesson-level">المستوى: مبتدئ</span>
+                    </div>
+                </div>
+                <div id="lesson-content-area"></div>
+                <div class="nav-controls">
+                    <button class="btn btn-secondary" id="prev-lesson" onclick="navigateLesson(-1)">⬅ السابق</button>
+                    <button class="btn" id="next-lesson" onclick="navigateLesson(1)">التالي ➡</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="tab-content" id="tab-quiz">
+            <section class="card" id="quiz-setup">
+                <h2>📝 اختبار الدرس الأول: تطور تكنولوجيا المعلومات</h2>
+                <p style="opacity:0.8;">25 سؤال اختيار من متعدد + 25 سؤال مقالي لتقييم فهمك للمفاهيم الأساسية.</p>
+                <div style="margin:15px 0;">
+                    <label style="display:block;margin-bottom:6px;font-weight:700;">👤 اسمك الثلاثي:</label>
+                    <input type="text" id="student-name-input" placeholder="اكتب اسمك هنا..." style="width:100%;padding:12px;background:var(--bg-color);border:1px solid var(--border-color);border-radius:8px;color:#fff;font-size:1rem;">
+                </div>
+                <button class="btn" style="width:100%;padding:14px;" onclick="startQuiz()">🚀 ابدأ الاختبار الآن</button>
+            </section>
+
+            <section class="card" id="quiz-container" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <h2 id="question-title">السؤال 1</h2>
+                    <span class="badge badge-accent" id="quiz-progress">1 من 50</span>
+                </div>
+                <div id="dynamic-quiz-area"></div>
+                <div id="feedback-area"></div>
+                <div class="nav-controls">
+                    <button class="btn btn-secondary" id="prev-quiz" onclick="navigateQuiz(-1)">السابق</button>
+                    <button class="btn" style="background:var(--accent-color);" onclick="checkCurrentAnswer()">🔍 تحقق</button>
+                    <button class="btn btn-secondary" id="next-quiz" onclick="navigateQuiz(1)">التالي</button>
+                </div>
+                <button class="btn btn-success" style="width:100%;margin-top:20px;padding:14px;" onclick="submitQuiz()">✔ تأكيد إنهاء الاختبار وإرسال الإجابات</button>
+            </section>
+        </div>
+
+        <div class="tab-content" id="tab-result">
+            <section class="card" id="result-container" style="display:none;">
+                <h2>🎉 نتيجة الاختبار</h2>
+                <p id="score-summary"></p>
+                <div id="report-details-container" class="report-details"></div>
+                <div class="certificate-box" id="certificate">
+                    <h2>📜 شهادة إتمام</h2>
+                    <p>تشهد أكاديمية كودجي بأن الطالب/الطالبة:</p>
+                    <div class="student-name" id="cert-name">—</div>
+                    <p>قد أتم بنجاح اختبار <b>الدرس الأول: تطور تكنولوجيا المعلومات</b> وفق معايير البكالوريا الدولية</p>
+                    <p class="cert-score" id="cert-score">🌟 النتيجة: 0%</p>
+                    <div style="margin-top:25px;font-size:0.85rem;color:#8892b0;">📅 تم التقييم آلياً بواسطة منصة كودجي 🤖</div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
+                    <button class="btn btn-success" onclick="shareWhatsApp()">📱 إرسال التقرير الشامل على واتساب</button>
+                    <button class="btn btn-secondary" onclick="location.reload()">🔄 إعادة الاختبار</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. بيانات الدروس (50 نقطة شرح من الدرس الأول)
+        // ============================================================
+        const lessonsData = [];
+
+        const lessonPointsWithExplanation = [
+            { point: "تطورت تكنولوجيا المعلومات عبر مراحل متتابعة من الحواسيب الأولى إلى الحوسبة السحابية.",
+              explanation: "مرت تكنولوجيا المعلومات بسلسلة من المراحل المتنابعة، بدأت بالحواسيب الضخمة في الأربعينيات، ثم تطورت إلى الحواسيب الشخصية، ثم الإنترنت، ثم الهواتف الذكية، وأخيراً الحوسبة السحابية. كل مرحلة أحدثت تغييرات جذرية في طريقة حياة الناس." },
+            { point: "استُخدمت الحواسيب الأولى في الأربعينيات للأغراض العسكرية والحسابات العلمية.",
+              explanation: "كانت الحواسيب الأولى ضخمة الحجم، تملأ غرفة بأكملها، واستُخدمت بشكل أساسي في المجالات العسكرية والحسابات العلمية المعقدة، مثل فك الشفرات وحساب مسارات الصواريخ." },
+            { point: "ظهرت الحواسيب الشخصية في السبعينيات والثمانينيات، وبدأ استخدامها بين الأفراد.",
+              explanation: "مع ظهور المعالجات الدقيقة، أصبحت الحواسيب أصغر حجماً وأقل تكلفة، مما جعلها في متناول الأفراد والشركات الصغيرة، وبدأ استخدامها في الأعمال المكتبية والتعليم." },
+            { point: "تم تسويق الإنترنت تجارياً في التسعينيات، مما وسع الوصول العالمي للمعلومات.",
+              explanation: "في التسعينيات، تم تحويل الإنترنت من الاستخدام الأكاديمي والعسكري إلى الاستخدام التجاري، مما أدى إلى انفجار هائل في المحتوى الرقمي وإتاحة المعلومات للجميع في جميع أنحاء العالم." },
+            { point: "ظهرت الهواتف الذكية في العقد الأول من الألفية، وجعلت الإنترنت متنقلاً.",
+              explanation: "الهواتف الذكية جمعت بين إمكانيات الحاسوب والاتصال الهاتفي، مما جعل الوصول إلى الإنترنت ممكناً في أي وقت ومن أي مكان، وغيرت طريقة تواصل الناس وعملهم." },
+            { point: "انتشرت الحوسبة السحابية من العقد الثاني من الألفية فصاعداً.",
+              explanation: "الحوسبة السحابية هي استخدام خوادم بعيدة عبر الإنترنت لتخزين البيانات وتشغيل التطبيقات. هذا الانتشار جعل الخدمات الرقمية متاحة بتكلفة أقل ومرونة أكبر." },
+            { point: "الحوسبة السحابية دعمت تحليل البيانات الضخمة واستخدام الذكاء الاصطناعي.",
+              explanation: "بفضل قوة الحوسبة السحابية، أصبح تحليل كميات هائلة من البيانات (البيانات الضخمة) ممكناً، مما ساهم في تطوير أنظمة الذكاء الاصطناعي وتعلم الآلة." },
+            { point: "قانون مور: عدد الترانزستورات في الدائرة المتكاملة يتضاعف كل عامين تقريباً.",
+              explanation: "هذه الملاحظة التجريبية لجوردون مور تعني أن قوة المعالجة تزداد بشكل كبير كل عامين، مما أدى إلى تطور سريع في أداء الحواسيب وتصغير حجمها." },
+            { point: "يواجه استمرار تصغير مكونات الدوائر تحديات هندسية وفيزيائية.",
+              explanation: "مع وصول الترانزستورات إلى أحجام ذرية، تظهر تحديات مثل التيارات المتسربة والتأثيرات الكمومية التي تبطئ التقدم الذي وصفه قانون مور." },
+            { point: "شبكات التواصل الاجتماعي تربط المستخدمين وتتيح نشر المعلومات ومشاركتها بسرعة.",
+              explanation: "منصات مثل فيسبوك، تويتر، وإنستغرام تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته في لحظات، مما أحدث ثورة في طريقة تبادل المعلومات." },
+            { point: "التجارة الإلكترونية تعني بيع وشراء السلع والخدمات عبر الإنترنت.",
+              explanation: "التجارة الإلكترونية غيرت مفهوم التسوق التقليدي، حيث أصبح بإمكان المستخدمين شراء أي منتج من أي مكان في العالم بنقرات قليلة، مع خيارات دفع متعددة." },
+            { point: "العمل عن بُعد هو أداء المهام من المنزل أو موقع آخر باستخدام الإنترنت.",
+              explanation: "أصبح العمل عن بُعد ممكناً بفضل أدوات التواصل الرقمي، مما يسمح للموظفين بأداء مهامهم من أي مكان، ويوفر مرونة أكبر ويقلل تكاليف التنقل." },
+            { point: "التعلم عبر الإنترنت هو تقديم الدروس والمواد التعليمية عبر الإنترنت.",
+              explanation: "التعلم الإلكتروني يتيح للطلاب الوصول إلى محتوى تعليمي غني من أي مكان، ويتضمن مقاطع فيديو، اختبارات تفاعلية، ومنصات تعليمية متطورة." },
+            { point: "الدفع غير النقدي يتم باستخدام البطاقات المصرفية وتطبيقات الهاتف ورموز QR.",
+              explanation: "الدفع الإلكتروني أصبح جزءاً أساسياً من الحياة اليومية، حيث يستخدم الناس البطاقات البنكية، محافظ الهاتف، ورموز QR لإجراء المعاملات المالية بسرعة وأمان." },
+            { point: "القيادة الذاتية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة.",
+              explanation: "تستخدم السيارات ذاتية القيادة الذكاء الاصطناعي لتحليل محيطها من خلال كاميرات ومستشعرات، واتخاذ قرارات القيادة دون تدخل بشري أو بحد أدنى منه." },
+            { point: "تستخدم المركبة الذاتية القيادة كاميرات ومستشعرات لإدراك محيطها.",
+              explanation: "تدمج المركبة الذاتية القيادة بين بيانات الكاميرات، الرادار، وأجهزة الاستشعار المختلفة لتكوين صورة ثلاثية الأبعاد عن الطريق والعوائق المحيطة." },
+            { point: "تعالج المركبة الذاتية القيادة البيانات محلياً (الحوسبة الطرفية) لتقليل زمن الاستجابة.",
+              explanation: "يتم معالجة بيانات القيادة على متن المركبة نفسها (وليس على السحابة) لتجنب تأخير الشبكة، مما يضمن سرعة الاستجابة اللازمة لسلامة الركاب." },
+            { point: "الواقع المعزز (AR) يضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي.",
+              explanation: "الواقع المعزز يدمج العالم الحقيقي بعناصر رقمية مثل النصوص والصور ثلاثية الأبعاد، مما يعزز تجربة المستخدم في مجالات مثل التعليم والألعاب." },
+            { point: "الواقع الافتراضي (VR) يضع المستخدم داخل بيئة افتراضية مولدة حاسوبياً.",
+              explanation: "الواقع الافتراضي ينقل المستخدم إلى عالم رقمي بالكامل، حيث يمكنه التفاعل مع بيئة ثلاثية الأبعاد وكأنها حقيقية، ويستخدم في التدريب والألعاب." },
+            { point: "الحوسبة الكمومية تستخدم مبادئ ميكانيكا الكم لمعالجة المعلومات.",
+              explanation: "تعتمد الحوسبة الكمومية على ظواهر فيزيائية مثل التراكب والتشابك الكمومي، مما يمنحها قدرة هائلة على حل مسائل معينة أسرع بكثير من الحواسيب التقليدية." },
+            { point: "قد توفر الحوسبة الكمومية تفوقاً في فئات محددة من المسائل.",
+              explanation: "تتفوق الحوسبة الكمومية في مجالات مثل تحليل الجزيئات، والتشفير، وتحسين المسارات، لكنها ليست بديلاً عن الحواسيب التقليدية في جميع التطبيقات." },
+            { point: "الحوسبة الكمومية لا تستوعب جميع أنواع الحسابات.",
+              explanation: "رغم قوتها، فإن الحوسبة الكمومية ليست مناسبة لجميع العمليات الحسابية، وتظل الحواسيب التقليدية أفضل للعديد من المهام اليومية." },
+            { point: "البت التقليدي يحمل حالة واحدة، أما الكيوبت فيستخدم مبدأ التراكب الكمومي.",
+              explanation: "البت التقليدي إما 0 أو 1، بينما الكيوبت يمكن أن يكون 0 و1 في نفس الوقت (التراكب)، مما يمنح الحوسبة الكمومية قدرة معالجة هائلة." },
+            { point: "الحوسبة الطرفية هي معالجة البيانات على الجهاز نفسه.",
+              explanation: "الحوسبة الطرفية (Edge Computing) تعني معالجة البيانات بالقرب من مصدرها (على الجهاز نفسه) بدلاً من إرسالها للسحابة، مما يقلل زمن الاستجابة ويوفر عرض النطاق." },
+            { point: "تغيرت طريقة تواصل المجتمع وعمله وتجارته مع كل مرحلة من مراحل التكنولوجيا.",
+              explanation: "كل تطور تكنولوجي أحدث تغييرات اجتماعية واقتصادية عميقة: من الطريقة التي نتواصل بها، إلى كيفية عملنا، وطريقة تسوقنا ودفعنا للفواتير." },
+            { point: "التكنولوجيا ليست مجرد أجهزة، بل غيرت طرق الوصول إلى المعلومات.",
+              explanation: "لم تقتصر التكنولوجيا على الأجهزة، بل غيرت بشكل جذري طريقة حصولنا على المعلومات والوصول إليها، مما جعل المعرفة متاحة للجميع." },
+            { point: "مع انتشار الإنترنت والهواتف الذكية، أصبحت الخدمات الرقمية جزءاً من الحياة اليومية.",
+              explanation: "أصبحت الخدمات الرقمية مثل البريد الإلكتروني، التطبيقات المصرفية، ومنصات الترفيه جزءاً لا يتجزأ من حياتنا اليومية، مما غير أنماط استهلاكنا." },
+            { point: "ظهرت تحديات جديدة تتعلق بالأمان والإنصاف وإتاحة الوصول.",
+              explanation: "مع التطور التكنولوجي، ظهرت تحديات مثل الأمن السيبراني، الفجوة الرقمية، وتحيز الخوارزميات، التي تتطلب حلولاً مبتكرة وتشريعات مناسبة." },
+            { point: "يرتبط تطور التقنية دائماً بتغيرات اجتماعية واقتصادية تحتاج إلى فهم وتقييم.",
+              explanation: "لا يمكن فصل التطور التكنولوجي عن التغيرات الاجتماعية، ويتطلب فهم هذه العلاقة تقييماً مستمراً لتأثير التكنولوجيا على مختلف فئات المجتمع." },
+            { point: "الحواسيب الأولى كانت تملأ غرفة بأكملها.",
+              explanation: "كانت الحواسيب الأولى مثل ENIAC ضخمة جداً، تزن عدة أطنان وتحتاج إلى غرف مخصصة للتبريد والتشغيل، بينما اليوم توجد أجهزة أقوى في جيبنا." },
+            { point: "السحابة هي أجهزة حقيقية في مكان حقيقي.",
+              explanation: "مصطلح 'السحابة' قد يوحي بشيء غير مادي، لكنه في الحقيقة يشير إلى خوادم حقيقية موجودة في مراكز بيانات حول العالم تقدم خدمات التخزين والحوسبة." },
+            { point: "شبكات التواصل الاجتماعي فعالة جداً في نشر المعلومات بسرعة.",
+              explanation: "تتميز شبكات التواصل الاجتماعي بقدرتها الفائقة على نشر المعلومات في لحظات، مما يجعلها أداة قوية للتوعية، ولكنها أيضاً تتيح انتشار الشائعات بسرعة." },
+            { point: "التجارة الإلكترونية لا تعني الشراء من المتاجر الفعلية بالنقد.",
+              explanation: "التجارة الإلكترونية تختلف عن الشراء التقليدي، حيث تتم المعاملات عبر الإنترنت باستخدام وسائل دفع إلكترونية، وليس النقد، من منصات رقمية." },
+            { point: "الدفع غير النقدي منتشر في دول كثيرة.",
+              explanation: "مع تطور التكنولوجيا المالية، أصبح الدفع غير النقدي شائعاً في العديد من الدول، حيث يفضل الناس استخدام البطاقات والتطبيقات لتسهيل معاملاتهم." },
+            { point: "الواقع المعزز يختلف عن الواقع الافتراضي في درجة الانغماس.",
+              explanation: "الواقع المعزز يضيف عناصر رقمية للعالم الحقيقي، بينما الواقع الافتراضي ينشئ عالماً رقمياً بالكامل، مما يجعله أكثر انغماساً." },
+            { point: "الواقع الافتراضي يضع المستخدم داخل فضاء افتراضي كامل.",
+              explanation: "في الواقع الافتراضي، يُحاط المستخدم ببيئة رقمية ثلاثية الأبعاد تتجاوب مع حركاته، مما يخلق شعوراً بالانغماس الكامل في عالم خيالي." },
+            { point: "الواقع المعزز يضيف معلومات رقمية فوق صور من العالم الحقيقي.",
+              explanation: "يستخدم الواقع المعزز الكاميرات لعرض العالم الحقيقي مع تراكب معلومات رقمية عليه، مثل عرض معلومات عن مطعم عند توجيه الكاميرا إليه." },
+            { point: "الذكاء الاصطناعي يستخدم في القيادة الذاتية بأقل تدخل بشري.",
+              explanation: "تعتمد السيارات ذاتية القيادة على أنظمة ذكاء اصطناعي تحلل البيانات من المستشعرات وتتخذ قرارات القيادة، مع تقليل الحاجة للتدخل البشري." },
+            { point: "الحوسبة الطرفية تقلل زمن الاستجابة في تطبيقات القيادة الذاتية.",
+              explanation: "بمعالجة بيانات القيادة على متن السيارة (الحوسبة الطرفية)، يتم تقليل زمن الاستجابة بشكل كبير، مما يعزز سلامة وأداء المركبات الذاتية القيادة." },
+            { point: "تطور تكنولوجيا المعلومات مر بمراحل: الحواسب، الإنترنت، الهواتف الذكية، الحوسبة السحابية.",
+              explanation: "يمكن تلخيص تطور تكنولوجيا المعلومات في أربع مراحل رئيسية: ظهور الحواسيب، ثم انتشار الإنترنت، ثم الهواتف الذكية، وأخيراً الحوسبة السحابية." },
+            { point: "في كل مرحلة أضافت التكنولوجيا جهازاً جديداً وغيرت طريقة الحياة.",
+              explanation: "كل مرحلة من مراحل تطور التكنولوجيا جلبت معها أجهزة وخدمات جديدة غيرت بشكل جذري طريقة عيش الناس وتفاعلهم مع العالم." },
+            { point: "قانون مور هو ملاحظة تجريبية وليست قانوناً فيزيائياً.",
+              explanation: "قانون مور ليس قانوناً طبيعياً، بل هو ملاحظة وتوقع لاتجاه تطور صناعة أشباه الموصلات، وقد يواجه تحديات في الاستمرار." },
+            { point: "التحديات الهندسية تبطئ الاتجاه الذي وصفه قانون مور.",
+              explanation: "مع صغر حجم الترانزستورات، تظهر تحديات فيزيائية وهندسية تجعل من الصعب الحفاظ على معدل التضاعف الذي وصفه قانون مور." },
+            { point: "الدفع غير النقدي يتم عبر وسائل إلكترونية دون استخدام النقود الورقية.",
+              explanation: "يعتمد الدفع غير النقدي على تقنيات مثل البطاقات الذكية، وتطبيقات الدفع عبر الهاتف، ورموز الاستجابة السريعة (QR) لتسهيل المعاملات." },
+            { point: "التعلم عبر الإنترنت يقدم الدروس والمواد التعليمية عبر الإنترنت.",
+              explanation: "يوفر التعلم عبر الإنترنت للطلاب إمكانية الوصول إلى محتوى تعليمي متنوع، مع مرونة في الوقت والمكان، ويتضمن أدوات تفاعلية لتقييم الفهم." },
+            { point: "العمل عن بُعد أصبح ممكناً بفضل الإنترنت.",
+              explanation: "بفضل أدوات التواصل الرقمية مثل البريد الإلكتروني، منصات الاجتماعات، وأنظمة إدارة المشاريع، أصبح العمل عن بُعد خياراً عملياً للعديد من الشركات." },
+            { point: "التجارة الإلكترونية تشمل بيع السلع والخدمات عبر الإنترنت.",
+              explanation: "لا تقتصر التجارة الإلكترونية على المنتجات المادية، بل تشمل أيضاً الخدمات الرقمية مثل الدورات التعليمية، الاشتراكات، والاستشارات عن بُعد." },
+            { point: "شبكات التواصل الاجتماعي تتيح التفاعل والمشاركة بين المستخدمين.",
+              explanation: "توفر شبكات التواصل الاجتماعي منصة للتفاعل بين المستخدمين، حيث يمكنهم نشر المحتوى، التعليق، المشاركة، وبناء مجتمعات رقمية حول اهتمامات مشتركة." },
+            { point: "الحوسبة السحابية تدعم تحليل البيانات الضخمة.",
+              explanation: "توفر الحوسبة السحابية البنية التحتية اللازمة لتحليل كميات هائلة من البيانات، مما يمكن الشركات والمؤسسات من استخلاص رؤى قيمة لتحسين أدائها." },
+            { point: "الذكاء الاصطناعي يستخدم في العديد من التطبيقات الحديثة.",
+              explanation: "يدخل الذكاء الاصطناعي في مجالات متعددة مثل الطب (التشخيص)، النقل (القيادة الذاتية)، الترفيه (التوصيات)، والخدمات المصرفية (كشف الاحتيال)." }
+        ];
+
+        lessonPointsWithExplanation.forEach((item, i) => {
+            const num = i + 1;
+            lessonsData.push({
+                title: `نقطة ${num}: ${item.point.substring(0, 40)}...`,
+                level: i < 20 ? 'مبتدئ' : (i < 40 ? 'متوسط' : 'متقدم'),
+                point: item.point,
+                explanation: item.explanation
+            });
+        });
+
+        // ============================================================
+        // 2. بيانات الأسئلة (50 سؤال من الدرس الأول)
+        // ============================================================
+        const quizData = [];
+
+        const mcqQuestions = [
+            { q: "في أي عقد ظهرت الحواسيب الإلكترونية الأولى؟", opts: ["الأربعينيات", "الستينيات", "الثمانينيات", "التسعينيات"], ans: 0 },
+            { q: "ما هو قانون مور؟", opts: ["عدد الترانزستورات يتضاعف كل عامين", "سرعة الإنترنت تتضاعف كل عام", "حجم الحواسيب يتنصف كل عام", "سعر الحواسيب ينخفض كل عام"], ans: 0 },
+            { q: "ما هي التقنية التي تستخدم الذكاء الاصطناعي لقيادة المركبة؟", opts: ["الواقع المعزز", "القيادة الذاتية", "الحوسبة الكمومية", "الواقع الافتراضي"], ans: 1 },
+            { q: "ماذا تعني التجارة الإلكترونية؟", opts: ["بيع وشراء السلع عبر الإنترنت", "البيع في المتاجر الفعلية", "الدفع بالنقد فقط", "الإعلان عن المنتجات"], ans: 0 },
+            { q: "ما هي شبكات التواصل الاجتماعي؟", opts: ["منصات لبيع المنتجات", "منصات للتواصل ونشر المحتوى", "أجهزة اتصال", "برامج تحرير النصوص"], ans: 1 },
+            { q: "ماذا يعني الدفع غير النقدي؟", opts: ["الدفع بالعملات الورقية", "الدفع عبر وسائل إلكترونية", "الدفع بشيكات", "الدفع بالذهب"], ans: 1 },
+            { q: "ما هي الحوسبة الطرفية؟", opts: ["معالجة البيانات على السحابة", "معالجة البيانات على الجهاز نفسه", "معالجة البيانات عبر الإنترنت", "تخزين البيانات"], ans: 1 },
+            { q: "ما هو الواقع المعزز (AR)؟", opts: ["بيئة افتراضية كاملة", "إضافة معلومات رقمية إلى العالم الحقيقي", "محاكاة الواقع", "لعبة فيديو"], ans: 1 },
+            { q: "ما هو الواقع الافتراضي (VR)؟", opts: ["إضافة معلومات رقمية", "بيئة افتراضية مولدة حاسوبياً", "كاميرات رقمية", "شاشات عرض"], ans: 1 },
+            { q: "ما هي الحوسبة الكمومية؟", opts: ["حوسبة سريعة جداً", "استخدام مبادئ ميكانيكا الكم", "نوع من المعالجات", "لغة برمجة"], ans: 1 },
+            { q: "ما هي ميزة الكيوبت (qubit)؟", opts: ["يحمل حالة واحدة", "يستخدم التراكب الكمومي", "أسرع من البت العادي", "يخزن بيانات أكثر"], ans: 1 },
+            { q: "متى تم تسويق الإنترنت تجارياً؟", opts: ["السبعينيات", "الثمانينيات", "التسعينيات", "العقد الأول من الألفية"], ans: 2 },
+            { q: "متى ظهرت الهواتف الذكية؟", opts: ["السبعينيات", "الثمانينيات", "التسعينيات", "العقد الأول من الألفية"], ans: 3 },
+            { q: "ماذا تتيح شبكات التواصل الاجتماعي؟", opts: ["نشر المعلومات ومشاركتها", "شراء المنتجات", "تشغيل الأجهزة", "ترجمة اللغات"], ans: 0 },
+            { q: "ما هو العمل عن بُعد؟", opts: ["العمل في المكتب", "العمل من المنزل باستخدام الإنترنت", "العمل في موقع آخر", "العمل بدون إنترنت"], ans: 1 },
+            { q: "ما هو التعلم عبر الإنترنت؟", opts: ["التعلم في الفصل", "تقديم الدروس عبر الإنترنت", "الدراسة في المكتبة", "التعلم بدون معلم"], ans: 1 },
+            { q: "ما هي الحوسبة السحابية؟", opts: ["تخزين البيانات على أجهزة محلية", "خدمات عبر الإنترنت", "أجهزة حقيقية في مكان حقيقي", "تطبيقات الهاتف"], ans: 2 },
+            { q: "كيف تعالج المركبة الذاتية القيادة البيانات؟", opts: ["ترسلها للسحابة", "تعالجها محلياً", "ترسلها لقمر صناعي", "لا تعالج بيانات"], ans: 1 },
+            { q: "ما هي التقنيات الناشئة المذكورة في الدرس؟", opts: ["القيادة الذاتية والواقع المعزز", "البريد الإلكتروني", "الطابعات", "أجهزة الفاكس"], ans: 0 },
+            { q: "ما هو التأثير الاجتماعي لتكنولوجيا المعلومات؟", opts: ["تغير طرق التواصل والعمل", "زيادة البطالة", "انخفاض الأسعار", "توقف الابتكار"], ans: 0 },
+            { q: "ما المقصود بـ 'السحابة' في الحوسبة السحابية؟", opts: ["أجهزة حقيقية في مكان حقيقي", "سحب حاسوبية", "تخزين سحابي", "إنترنت لاسلكي"], ans: 0 },
+            { q: "ما هي التحديات التي تواجه قانون مور؟", opts: ["تحديات هندسية وفيزيائية", "تحديات اقتصادية", "تحديات سياسية", "لا توجد تحديات"], ans: 0 },
+            { q: "ما الذي يفعله الواقع المعزز؟", opts: ["يخلق عالماً جديداً", "يضيف معلومات رقمية فوق الواقع", "يحاكي الواقع", "يلغي الواقع"], ans: 1 },
+            { q: "ما هو الهدف من الحوسبة الطرفية؟", opts: ["تخزين البيانات", "معالجة البيانات محلياً لتقليل زمن الاستجابة", "ربط الأجهزة", "تحسين جودة الصورة"], ans: 1 },
+            { q: "كيف غيرت التكنولوجيا طرق الدفع؟", opts: ["باستخدام النقد فقط", "باستخدام وسائل إلكترونية", "باستخدام الشيكات", "باستخدام المقايضة"], ans: 1 }
+        ];
+
+        mcqQuestions.forEach((q) => {
+            quizData.push({
+                type: 'mcq',
+                q: q.q,
+                opts: q.opts,
+                ans: q.ans,
+                hint: `💡 تذكر: الدرس الأول يتناول تطور تكنولوجيا المعلومات والتحول الاجتماعي.`
+            });
+        });
+
+        const essayQuestions = [
+            "اشرح المراحل الرئيسية لتطور تكنولوجيا المعلومات منذ الأربعينيات حتى اليوم.",
+            "ما هو قانون مور؟ وما هي التحديات التي تواجه استمراره؟",
+            "كيف غيرت شبكات التواصل الاجتماعي طريقة تواصل الناس وعملهم؟ اذكر ثلاث فوائد وثلاثة تحديات.",
+            "ما هي التجارة الإلكترونية؟ وكيف أثرت على الاقتصاد والمجتمع؟",
+            "اشرح مفهوم العمل عن بُعد، واذكر مزاياه وتحدياته في العصر الحديث.",
+            "ما هو الدفع غير النقدي؟ وكيف ساهم في تسهيل المعاملات المالية؟",
+            "قارن بين الواقع المعزز (AR) والواقع الافتراضي (VR) من حيث المفهوم والاستخدام.",
+            "ما هي الحوسبة الكمومية؟ وكيف تختلف عن الحوسبة التقليدية؟",
+            "كيف تساعد الحوسبة الطرفية في تحسين أداء المركبات الذاتية القيادة؟",
+            "ما هي الحوسبة السحابية؟ وما هي أهم تطبيقاتها في حياتنا اليومية؟",
+            "كيف ساهم انتشار الهواتف الذكية في تغيير طريقة الوصول إلى المعلومات؟",
+            "ما هي العلاقة بين تطور التكنولوجيا والتحول الاجتماعي؟ اذكر أمثلة.",
+            "كيف يمكن لتكنولوجيا المعلومات أن تساهم في حل المشكلات المجتمعية؟",
+            "ما هي التحديات الأخلاقية المرتبطة باستخدام تكنولوجيا المعلومات؟",
+            "كيف أثرت التجارة الإلكترونية على المتاجر التقليدية؟",
+            "ما هو دور الذكاء الاصطناعي في تطور تكنولوجيا المعلومات؟",
+            "كيف يمكن للتعلم عبر الإنترنت أن يحدث ثورة في مجال التعليم؟",
+            "ما هي أهمية الحوسبة السحابية في دعم البيانات الضخمة والذكاء الاصطناعي؟",
+            "كيف يمكن للشركات الاستفادة من تقنيات العمل عن بُعد؟",
+            "ما هي المخاطر المرتبطة بالدفع غير النقدي؟ وكيف يمكن تجنبها؟",
+            "كيف يمكن استخدام الواقع المعزز في المجال التعليمي؟",
+            "ما هي القيود الحالية للحوسبة الكمومية؟",
+            "كيف تساهم شبكات التواصل الاجتماعي في نشر الوعي المجتمعي؟",
+            "ما هو مستقبل تكنولوجيا المعلومات في العقد القادم؟",
+            "كيف يمكن للمجتمعات النامية الاستفادة من تطور تكنولوجيا المعلومات؟"
+        ];
+
+        essayQuestions.forEach((q) => {
+            quizData.push({
+                type: 'essay',
+                q: q,
+                hint: "✍️ اكتب إجابة منظمة تشمل مقدمة وعرضاً وخاتمة، وادعم إجابتك بأمثلة من الواقع."
+            });
+        });
+
+        // ============================================================
+        // 3. منطق التشغيل
+        // ============================================================
+        let currentLessonIndex = 0;
+        let currentQuizIndex = 0;
+        let studentAnswers = new Array(quizData.length).fill(null);
+        let studentEssayAnswers = new Array(quizData.length).fill('');
+        let studentName = '';
+        let quizTimer = null;
+        let timeLeft = 3600;
+        let quizStarted = false;
+
+        function updateProgress() {
+            const total = lessonsData.length + quizData.length;
+            const done = currentLessonIndex + 1;
+            const pct = Math.min(100, (done / total) * 100);
+            document.getElementById('progress-fill').style.width = pct + '%';
+        }
+
+        function switchMainTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.querySelectorAll('.tab-nav-btn').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.tab-nav-btn[data-tab="${tab}"]`).classList.add('active');
+            if (tab === 'result') {
+                document.getElementById('result-container').style.display = 'block';
+            }
+        }
+
+        function loadLesson(index) {
+            const lesson = lessonsData[index];
+            if (!lesson) return;
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-progress').textContent = `الدرس ${index + 1} من ${lessonsData.length}`;
+            document.getElementById('lesson-level').textContent = `المستوى: ${lesson.level}`;
+
+            const area = document.getElementById('lesson-content-area');
+            let html = `
+                <div class="info-block success" style="border-right-color: var(--accent-color); background: rgba(108,92,231,0.08);">
+                    <h3 style="color: var(--accent-glow); margin-bottom: 8px;">📌 النقطة الأساسية:</h3>
+                    <p style="font-size: 1.1rem; font-weight: 700; color: #fff; line-height: 1.8;">${lesson.point}</p>
+                </div>
+                <div class="info-block" style="border-right-color: var(--success-color); background: rgba(0,184,148,0.06);">
+                    <h4 style="color: var(--success-color); margin-bottom: 8px;">📝 شرح وافي مختصر:</h4>
+                    <p class="explanation-text">${lesson.explanation}</p>
+                </div>
+                <hr style="border-color: var(--border-color); margin: 15px 0;">
+                <div style="text-align: center; color: #8892b0; font-size: 0.9rem;">
+                    🔄 استخدم أزرار التنقل للانتقال بين النقاط الخمسين
+                </div>
+            `;
+            area.innerHTML = html;
+
+            document.getElementById('prev-lesson').disabled = (index === 0);
+            document.getElementById('next-lesson').disabled = (index === lessonsData.length - 1);
+            updateProgress();
+        }
+
+        function navigateLesson(delta) {
+            const newIdx = currentLessonIndex + delta;
+            if (newIdx >= 0 && newIdx < lessonsData.length) {
+                currentLessonIndex = newIdx;
+                loadLesson(currentLessonIndex);
+            }
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input');
+            if (!nameInput.value.trim()) {
+                alert('⚠️ برجاء إدخال اسمك الثلاثي لبدء الاختبار.');
+                return;
+            }
+            studentName = nameInput.value.trim();
+            document.getElementById('quiz-setup').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('timer-box').style.display = 'block';
+            quizStarted = true;
+
+            if (quizTimer) clearInterval(quizTimer);
+            timeLeft = 3600;
+            quizTimer = setInterval(function() {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer-display').textContent =
+                    (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    alert('⏰ انتهى الوقت! سيتم إرسال إجاباتك تلقائياً.');
+                    submitQuiz();
+                }
+            }, 1000);
+
+            loadQuizQuestion(0);
+            switchMainTab('quiz');
+        }
+
+        function loadQuizQuestion(index) {
+            const q = quizData[index];
+            if (!q) return;
+            document.getElementById('question-title').textContent = `السؤال ${index + 1} من ${quizData.length}`;
+            document.getElementById('quiz-progress').textContent = `${index + 1} من ${quizData.length}`;
+
+            const area = document.getElementById('dynamic-quiz-area');
+            let html = `<div class="question-text">${q.q}</div>`;
+            html += `<div class="info-block"><b>💡 تلميحة:</b> ${q.hint || 'فكر في إجابة مناسبة.'}</div>`;
+
+            if (q.type === 'mcq') {
+                html += `<ul class="options-list">`;
+                q.opts.forEach((opt, oi) => {
+                    const checked = studentAnswers[index] === oi ? 'checked' : '';
+                    html += `
+                        <li class="option-item" onclick="selectOption(${index}, ${oi})">
+                            <input type="radio" name="q${index}" id="opt-${index}-${oi}" value="${oi}" ${checked}>
+                            <label for="opt-${index}-${oi}" style="cursor:pointer;width:100%;display:block;">${opt}</label>
+                        </li>
+                    `;
+                });
+                html += `</ul>`;
+            } else {
+                const val = studentEssayAnswers[index] || '';
+                html += `
+                    <textarea class="essay-area" id="essay-${index}" placeholder="اكتب إجابتك هنا...">${val}</textarea>
+                    <div style="font-size:0.85rem;color:#8b949e;">✍️ اكتب إجابة مفصلة ومنظمة.</div>
+                `;
+            }
+
+            area.innerHTML = html;
+            document.getElementById('feedback-area').innerHTML = '';
+            document.getElementById('prev-quiz').disabled = (index === 0);
+            document.getElementById('next-quiz').disabled = (index === quizData.length - 1);
+
+            const essayArea = document.getElementById(`essay-${index}`);
+            if (essayArea) {
+                essayArea.addEventListener('input', function() {
+                    studentEssayAnswers[index] = this.value;
+                });
+            }
+        }
+
+        function selectOption(qIndex, optIdx) {
+            studentAnswers[qIndex] = optIdx;
+            const items = document.querySelectorAll(`.option-item`);
+            items.forEach((item, idx) => {
+                const radio = item.querySelector('input');
+                if (radio) {
+                    radio.checked = (idx === optIdx);
+                }
+            });
+        }
+
+        function checkCurrentAnswer() {
+            const q = quizData[currentQuizIndex];
+            const fb = document.getElementById('feedback-area');
+
+            if (q.type === 'mcq') {
+                const selected = studentAnswers[currentQuizIndex];
+                if (selected === null || selected === undefined) {
+                    fb.innerHTML = `<div class="feedback-msg wrong">⚠️ لم تختر إجابة بعد.</div>`;
+                    return;
+                }
+                const correct = q.ans === selected;
+                const items = document.querySelectorAll('.option-item');
+                items.forEach((item, idx) => {
+                    item.classList.remove('correct', 'wrong');
+                    if (idx === q.ans) item.classList.add('correct');
+                    else if (idx === selected && !correct) item.classList.add('wrong');
+                });
+                if (correct) {
+                    fb.innerHTML = `<div class="feedback-msg correct">🎉 إجابة صحيحة! أحسنت.</div>`;
+                } else {
+                    fb.innerHTML = `<div class="feedback-msg wrong">❌ إجابة خاطئة. الإجابة الصحيحة هي: ${q.opts[q.ans]}</div>`;
+                }
+            } else {
+                const essayVal = studentEssayAnswers[currentQuizIndex] || '';
+                if (essayVal.trim().length < 10) {
+                    fb.innerHTML = `<div class="feedback-msg wrong">⚠️ يرجى كتابة إجابة أطول (على الأقل 10 أحرف).</div>`;
+                } else {
+                    fb.innerHTML = `<div class="feedback-msg correct">✅ تم حفظ إجابتك. يمكنك مراجعتها وتعديلها قبل الإرسال النهائي.</div>`;
+                }
+            }
+        }
+
+        function navigateQuiz(delta) {
+            const essayArea = document.getElementById(`essay-${currentQuizIndex}`);
+            if (essayArea) {
+                studentEssayAnswers[currentQuizIndex] = essayArea.value;
+            }
+            const newIdx = currentQuizIndex + delta;
+            if (newIdx >= 0 && newIdx < quizData.length) {
+                currentQuizIndex = newIdx;
+                loadQuizQuestion(currentQuizIndex);
+            }
+        }
+
+        function submitQuiz() {
+            const essayArea = document.getElementById(`essay-${currentQuizIndex}`);
+            if (essayArea) {
+                studentEssayAnswers[currentQuizIndex] = essayArea.value;
+            }
+
+            let unanswered = 0;
+            let mcqCorrect = 0;
+            let mcqTotal = 0;
+            let essayAnswered = 0;
+            let essayTotal = 0;
+
+            quizData.forEach((q, idx) => {
+                if (q.type === 'mcq') {
+                    mcqTotal++;
+                    if (studentAnswers[idx] === q.ans) mcqCorrect++;
+                    else if (studentAnswers[idx] === null) unanswered++;
+                } else {
+                    essayTotal++;
+                    const ans = studentEssayAnswers[idx] || '';
+                    if (ans.trim().length >= 5) essayAnswered++;
+                    else unanswered++;
+                }
+            });
+
+            if (unanswered > 0) {
+                if (!confirm(`⚠️ لديك ${unanswered} سؤالاً لم تجب عليه. هل تريد الإرسال على أي حال؟`)) {
+                    return;
+                }
+            }
+
+            clearInterval(quizTimer);
+            document.getElementById('timer-box').style.display = 'none';
+
+            const mcqPercent = mcqTotal > 0 ? Math.round((mcqCorrect / mcqTotal) * 100) : 0;
+            const essayPercent = essayTotal > 0 ? Math.round((essayAnswered / essayTotal) * 100) : 0;
+            const overall = Math.round((mcqPercent + essayPercent) / 2);
+
+            let reportHTML = `<h3>📋 التقرير الشامل للإجابات</h3>`;
+            quizData.forEach((q, idx) => {
+                const num = idx + 1;
+                reportHTML += `<div class="q-item">`;
+                reportHTML += `<div class="q-num">السؤال ${num}:</div>`;
+                reportHTML += `<div>${q.q}</div>`;
+                if (q.type === 'mcq') {
+                    const userAns = studentAnswers[idx];
+                    const isCorrect = userAns === q.ans;
+                    const correctText = q.opts[q.ans];
+                    const userText = userAns !== null ? q.opts[userAns] : 'لم يتم الإجابة';
+                    reportHTML += `<div>📌 الإجابة الصحيحة: <span class="correct-ans">${correctText}</span></div>`;
+                    reportHTML += `<div>👤 إجابة الطالب: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span> ${isCorrect ? '✅' : '❌'}</div>`;
+                } else {
+                    const userText = studentEssayAnswers[idx] || 'لم يتم الإجابة';
+                    reportHTML += `<div>👤 إجابة الطالب: <span style="color:var(--warning-color);">${userText}</span></div>`;
+                }
+                reportHTML += `</div>`;
+            });
+
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-summary').innerHTML = `
+                📊 <b>النتيجة النهائية:</b> ${overall}%<br>
+                📝 اختيار من متعدد: ${mcqCorrect}/${mcqTotal} (${mcqPercent}%)<br>
+                ✍️ مقالي: ${essayAnswered}/${essayTotal} (${essayPercent}%)
+            `;
+            document.getElementById('report-details-container').innerHTML = reportHTML;
+            document.getElementById('cert-name').textContent = studentName;
+            document.getElementById('cert-score').textContent = `🌟 النتيجة: ${overall}%`;
+
+            switchMainTab('result');
+            updateProgress();
+        }
+
+        function shareWhatsApp() {
+            const phone = "201555772562";
+            const name = studentName || 'طالب أكاديمية كودجي';
+            const score = document.getElementById('cert-score').textContent || '🌟 النتيجة: 100%';
+
+            let reportLines = [];
+            quizData.forEach((q, idx) => {
+                const num = idx + 1;
+                let line = `س${num}: ${q.q}`;
+                if (q.type === 'mcq') {
+                    const userAns = studentAnswers[idx];
+                    const isCorrect = userAns === q.ans;
+                    const correctText = q.opts[q.ans];
+                    const userText = userAns !== null ? q.opts[userAns] : 'لم يجب';
+                    line += ` | صح: ${correctText} | إجابتي: ${userText} ${isCorrect ? '✅' : '❌'}`;
+                } else {
+                    const userText = studentEssayAnswers[idx] || 'لم يجب';
+                    line += ` | إجابتي: ${userText}`;
+                }
+                reportLines.push(line);
+            });
+
+            const reportText = reportLines.join('\n');
+            const msg = `مرحباً مهندس أندرو 👋\n\nالطالب/الطالبة: ${name}\n${score}\n\n📋 التقرير الشامل:\n${reportText}\n\nتم التقييم بواسطة منصة كودجي 🤖`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scroll-top');
+            if (window.scrollY > 400) btn.style.display = 'block';
+            else btn.style.display = 'none';
+        });
+
+        window.onload = function() {
+            loadLesson(0);
+            switchMainTab('lessons');
+        };
+
+        window.switchMainTab = switchMainTab;
+        window.navigateLesson = navigateLesson;
+        window.navigateQuiz = navigateQuiz;
+        window.startQuiz = startQuiz;
+        window.selectOption = selectOption;
+        window.checkCurrentAnswer = checkCurrentAnswer;
+        window.submitQuiz = submitQuiz;
+        window.shareWhatsApp = shareWhatsApp;
+        window.loadQuizQuestion = loadQuizQuestion;
+    </script>
+</body>
+</html>
