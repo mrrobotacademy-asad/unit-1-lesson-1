@@ -133,6 +133,14 @@
         .btn-secondary { background:var(--card-bg); border:1px solid var(--border-color); }
         .btn-secondary:hover { background:var(--border-color); box-shadow:0 8px 25px rgba(0,0,0,0.3); }
         .btn-success { background:linear-gradient(135deg, var(--success-color), #00a86b); }
+        .btn-copy { 
+            background: linear-gradient(135deg, #fdcb6e, #f39c12); 
+            color: #1a1a2e; 
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        .btn-copy:hover { box-shadow:0 8px 25px rgba(253,203,110,0.5); transform:translateY(-2px); }
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -275,6 +283,41 @@
             line-height: 1.8;
             word-wrap: break-word;
         }
+        .copy-success {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success-color);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 20px rgba(0,184,148,0.4);
+            text-align: center;
+            max-width: 90%;
+        }
+        .copy-success.show { display: block; animation: fadeInUp 0.5s ease; }
+        @keyframes fadeInUp {
+            from { opacity:0; transform: translateX(-50%) translateY(20px); }
+            to { opacity:1; transform: translateX(-50%) translateY(0); }
+        }
+        .whatsapp-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(37, 211, 102, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            color: #25d366;
+            font-size: 0.95rem;
+        }
+        .whatsapp-hint span { font-size: 1.5rem; }
 
         @media (max-width:768px) {
             .header-content { flex-direction:column; gap:10px; }
@@ -286,6 +329,7 @@
             .tab-nav .tab-nav-btn { min-width:60px; padding:8px 12px; font-size:0.8rem; }
             .nav-controls .btn { padding:8px 15px; font-size:0.85rem; }
             .question-text { font-size:1rem; }
+            .btn-copy { font-size:0.95rem; padding:14px 20px; }
         }
         @media (max-width:480px) {
             .container { padding:0 10px; }
@@ -294,6 +338,8 @@
             .certificate-box h2 { font-size:1.4rem; }
             .certificate-box .student-name { font-size:1.2rem; }
             .question-text { font-size:0.95rem; }
+            .btn-copy { font-size:0.85rem; padding:12px 15px; }
+            .whatsapp-hint { font-size:0.8rem; flex-wrap:wrap; }
         }
     </style>
 </head>
@@ -302,13 +348,14 @@
     <div class="top-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="timer-box" id="timer-box">⏱️ <span id="timer-display">60:00</span></div>
     <button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <div class="copy-success" id="copy-success">✅ تم نسخ التقرير إلى الحافظة!</div>
 
     <header>
         <div class="header-content">
             <div class="logo-section">
                 <img src="logo1.png" alt="لوجو كودجي" class="logo-img" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>'">
                 <div class="brand-text">
-                    <h1>🧠  منصة كودجي - مهندس: اندرو مجدي - 01285529570</h1>
+                    <h1>🧠  منصة كودجي - مهندس: اندرو مجدي</h1>
                     <p>الدرس الأول: تطور تكنولوجيا المعلومات • البكالوريا الدولية</p>
                 </div>
                 <img src="logo2.png" alt="المهندس أندرو" class="instructor-img" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍🏫</text></svg>'">
@@ -379,14 +426,24 @@
                 <div id="report-details-container" class="report-details"></div>
                 <div class="certificate-box" id="certificate">
                     <h2>📜 شهادة إتمام</h2>
-                    <p>تشهد منصة كودجي بأن الطالب/الطالبة:</p>
+                    <p>تشهد أكاديمية كودجي بأن الطالب/الطالبة:</p>
                     <div class="student-name" id="cert-name">—</div>
                     <p>قد أتم بنجاح اختبار <b>الدرس الأول: تطور تكنولوجيا المعلومات</b> وفق معايير البكالوريا الدولية</p>
                     <p class="cert-score" id="cert-score">🌟 النتيجة: 0%</p>
                     <div style="margin-top:25px;font-size:0.85rem;color:#8892b0;">📅 تم التقييم آلياً بواسطة منصة كودجي 🤖</div>
                 </div>
+
+                <div style="margin-top:25px;">
+                    <button class="btn btn-copy" onclick="copyReportToClipboard()">
+                        📋 انسخ التقرير وارسله عبر الواتساب لمهندس أندرو 01555772562
+                    </button>
+                    <div class="whatsapp-hint">
+                        <span>💡</span>
+                        بعد الضغط على الزر، اذهب إلى واتساب وألصق التقرير (Paste) وأرسله للمهندس أندرو
+                    </div>
+                </div>
+
                 <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;">
-                    <button class="btn btn-success" onclick="shareWhatsApp()">📱 إرسال التقرير الشامل على واتساب</button>
                     <button class="btn btn-secondary" onclick="location.reload()">🔄 إعادة الاختبار</button>
                 </div>
             </section>
@@ -859,12 +916,18 @@
             updateProgress();
         }
 
-        function shareWhatsApp() {
-            const phone = "201555772562";
-            const name = studentName || 'طالب منصة كودجي';
-            const score = document.getElementById('cert-score').textContent || '🌟 النتيجة: 100%';
-
+        // دالة نسخ التقرير إلى الحافظة
+        function copyReportToClipboard() {
+            // بناء التقرير النصي
             let reportLines = [];
+            reportLines.push(`مرحباً مهندس أندرو 👋`);
+            reportLines.push(``);
+            reportLines.push(`الطالب/الطالبة: ${studentName || 'طالب أكاديمية كودجي'}`);
+            reportLines.push(`${document.getElementById('cert-score').textContent || '🌟 النتيجة: 100%'}`);
+            reportLines.push(``);
+            reportLines.push(`📋 التقرير الشامل:`);
+            reportLines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+
             quizData.forEach((q, idx) => {
                 const num = idx + 1;
                 let line = `س${num}: ${q.q}`;
@@ -881,10 +944,47 @@
                 reportLines.push(line);
             });
 
-            const reportText = reportLines.join('\n');
-            const msg = `مرحباً مهندس أندرو 👋\n\nالطالب/الطالبة: ${name}\n${score}\n\n📋 التقرير الشامل:\n${reportText}\n\nتم التقييم بواسطة منصة كودجي 🤖`;
+            reportLines.push(``);
+            reportLines.push(`تم التقييم بواسطة منصة كودجي 🤖`);
+            reportLines.push(`📅 ${new Date().toLocaleDateString('ar-EG')}`);
 
-            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`, '_blank');
+            const fullReport = reportLines.join('\n');
+
+            // نسخ إلى الحافظة
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullReport).then(() => {
+                    showCopySuccess();
+                }).catch(() => {
+                    fallbackCopy(fullReport);
+                });
+            } else {
+                fallbackCopy(fullReport);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (err) {
+                alert('❌ حدث خطأ أثناء النسخ. برجاء نسخ التقرير يدوياً.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showCopySuccess() {
+            const el = document.getElementById('copy-success');
+            el.classList.add('show');
+            setTimeout(() => {
+                el.classList.remove('show');
+            }, 4000);
         }
 
         window.addEventListener('scroll', function() {
@@ -905,7 +1005,7 @@
         window.selectOption = selectOption;
         window.checkCurrentAnswer = checkCurrentAnswer;
         window.submitQuiz = submitQuiz;
-        window.shareWhatsApp = shareWhatsApp;
+        window.copyReportToClipboard = copyReportToClipboard;
         window.loadQuizQuestion = loadQuizQuestion;
     </script>
 </body>
